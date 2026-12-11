@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCEEE9"/>
+      <stop offset="50%" stop-color="#F8DFD8"/>
+      <stop offset="100%" stop-color="#EED0C8"/>
+    </linearGradient>
+    <radialGradient id="sun1" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#FFF5F0" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#F6C9BD" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg1)"/>
+  <circle cx="400" cy="420" r="260" fill="url(#sun1)"/>
+  <!-- Minimalist Botanical Art -->
+  <g stroke="#8B5E54" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    <path d="M400,680 C400,520 400,340 400,260"/>
+    <path d="M400,600 C350,580 320,530 320,470 C350,470 380,520 400,550"/>
+    <path d="M400,520 C450,500 480,450 480,390 C450,390 420,440 400,470"/>
+    <path d="M400,440 C360,420 330,370 330,310 C360,310 390,360 400,390"/>
+    <path d="M400,360 C440,340 470,290 470,230 C440,230 410,280 400,310"/>
+    <circle cx="400" cy="250" r="8" fill="#8B5E54"/>
+  </g>
+  <text x="400" y="780" font-family="'Cormorant Garamond', Georgia, serif" font-size="28" font-style="italic" fill="#6A463E" text-anchor="middle" letter-spacing="2">THE BOTH OF US</text>
+  <text x="400" y="820" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" fill="#9C776E" text-anchor="middle" letter-spacing="3">REPLACE WITH A PHOTO OF US</text>
+</svg>

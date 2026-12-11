@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A Question For Ope</title>
+  
+  <!-- Non-blocking Fonts for Instant Mobile Render -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  </noscript>
+  
+  <!-- Preload Background for Instant Rendering -->
+  <link rel="preload" as="image" href="images/bg.jpg">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-body">
+
+  <!-- Dim Lovely Background Picture & Dimming Overlay -->
+  <div class="site-bg-wrapper">
+    <div class="site-bg-image"></div>
+    <div class="site-bg-overlay"></div>
+  </div>
+
+  <!-- Ambient Background Blur Orbs -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Confetti / Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ========================================== -->
+  <!-- VIEW 1: THE PROPOSAL QUESTION SCREEN        -->
+  <!-- ========================================== -->
+  <main id="questionView" class="view-screen active-view">
+    <div class="proposal-container">
+      
+      <div class="proposal-card glass-panel">
+        <div class="card-tag">
+          <span class="tag-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </span>
+          <span id="proposalTag">A question for Ope</span>
+        </div>
+
+        <h1 id="proposalHeading" class="proposal-title">Ope, can I be your boyfriend?</h1>
+        <p class="proposal-subtext">I've been wanting to ask you this for a while now.</p>
+
+        <!-- Response Action Buttons -->
+        <div class="button-group" id="proposalActions">
+          <button id="btnYes" class="btn btn-primary" type="button">
+            <span class="btn-text">Yes</span>
+            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+          
+          <button id="btnNo" class="btn btn-secondary" type="button">
+            <span class="btn-text">No</span>
+          </button>
+        </div>
+
+        <!-- Hidden / Pop-up response when she clicks 'No' -->
+        <div id="noResponseCard" class="no-feedback-box hidden">
+          <div class="no-feedback-inner">
+            <div class="no-quote-mark">“</div>
+            <p class="no-main-text" id="noMainText">hmm omo nawa oo</p>
+            <p class="no-hint-text" id="noHintText">You know the right button to click.</p>
+            <button id="btnTryAgain" class="btn btn-outline" type="button">
+              <span>Try again</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Subtle footer indicator -->
+      <footer class="proposal-footer">
+        <span>For Ope</span>
+      </footer>
+
+    </div>
+  </main>
+
+
+  <!-- ========================================== -->
+  <!-- VIEW 2: THE STORY & CELEBRATION SCREEN      -->
+  <!-- ========================================== -->
+  <main id="storyView" class="view-screen hidden-view">
+    
+    <!-- Top Sticky Navigation Bar -->
+    <header class="story-navbar glass-panel">
+      <nav class="nav-links">
+        <a href="#section-timeline" class="nav-link">Photos</a>
+        <a href="#section-favorites" class="nav-link">Things I Love</a>
+        <a href="#section-playlist" class="nav-link">Playlist</a>
+        <a href="#section-memories" class="nav-link">Memories</a>
+        <a href="#section-reasons" class="nav-link">Smiles</a>
+        <a href="#section-letter" class="nav-link">Note</a>
+        <a href="#section-date" class="nav-link">Our Date</a>
+      </nav>
+
+      <!-- Ambient Soundtrack Pill -->
+      <button id="navMusicPill" class="nav-music-pill" aria-label="Toggle Soundtrack" title="Play / Pause Soundtrack">
+        <span class="music-bars">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </span>
+        <span class="pill-text" id="navMusicPillText">Play Music</span>
+      </button>
+    </header>
+
+    <!-- Main Content Container -->
+    <div class="story-content-wrapper">
+
+      <!-- HERO CELEBRATION HEADER -->
+      <section class="story-hero text-center">
+        <div class="celebration-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          <span id="celebrationBadge">Ope said yes</span>
+        </div>
+        <h1 class="story-title" id="celebrationTitle">I am really glad you said yes my love</h1>
+        <p class="story-subtitle" id="celebrationSubtitle">A few of our memories and things I like about you</p>
+        <div class="scroll-prompt">
+          <span>Scroll down</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        </div>
+      </section>
+
+
+      <!-- 1. PHOTO TIMELINE -->
+      <section id="section-timeline" class="story-section">
+        <div class="section-header">
+          <span class="section-tag">Photos</span>
+          <h2 class="section-title">Pictures of Us</h2>
+          <p class="section-desc">A couple of my favorite pictures.</p>
+        </div>
+
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+          <div id="timelineGrid" class="timeline-cards">
+            <!-- Rendered dynamically by script.js from config.timeline -->
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 2. MY FAVORITE THINGS ABOUT YOU -->
+      <section id="section-favorites" class="story-section">
+        <div class="section-header">
+          <span class="section-tag">Qualities</span>
+          <h2 class="section-title">Things I Love About You</h2>
+          <p class="section-desc">A few little things about you that make you special to me.</p>
+        </div>
+
+        <div id="favoritesGrid" class="favorites-grid">
+          <!-- Rendered dynamically by script.js from config.favoriteThings -->
+        </div>
+      </section>
+
+
+      <!-- 3. PLAYLIST -->
+      <section id="section-playlist" class="story-section">
+        <div class="section-header">
+          <span class="section-tag">Music</span>
+          <h2 class="section-title">Our Playlist</h2>
+          <p class="section-desc">A few songs by Gabzy and Fireboy that remind me of you.</p>
+        </div>
+
+        <div class="playlist-card glass-panel">
+          <!-- Minimalist Player Header -->
+          <div class="player-top">
+            <div class="vinyl-record" id="vinylRecord">
+              <div class="vinyl-groove">
+                <div class="vinyl-center"></div>
+              </div>
+            </div>
+            
+            <div class="now-playing-info">
+              <span class="now-playing-label">Now Playing</span>
+              <h3 class="track-title" id="nowPlayingTitle">What If I Say</h3>
+              <p class="track-artist" id="nowPlayingArtist">Fireboy DML</p>
+              
+              <!-- Progress Bar -->
+              <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+              </div>
+              <div class="time-row">
+                <span id="currentTime">0:00</span>
+                <span id="totalDuration">0:30</span>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="player-controls">
+              <button id="btnPlayPause" class="btn-circle-play" aria-label="Play / Pause">
+                <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <svg id="pauseIcon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="4" width="4" height="16"></rect>
+                  <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tracklist items -->
+          <div id="playlistTracks" class="playlist-items">
+            <!-- Rendered dynamically by script.js from config.playlist -->
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 4. SPECIAL MEMORIES -->
+      <section id="section-memories" class="story-section">
+        <div class="section-header">
+          <span class="section-tag">Memories</span>
+          <h2 class="section-title">Moments I Won't Forget</h2>
+          <p class="section-desc">A few moments with you that I find myself thinking about a lot.</p>
+        </div>
+
+        <div id="memoriesGrid" class="memories-grid">
+          <!-- Rendered dynamically by script.js from config.memories -->
+        </div>
+      </section>
+
+
+      <!-- 5. A TINY "REASONS I SMILE" LIST -->
+      <section id="section-reasons" class="story-section">
+        <div class="section-header">
+          <span class="section-tag">Little Things</span>
+          <h2 class="section-title">Reasons I Smile</h2>
+          <p class="section-desc">The small things you do without even realizing it.</p>
+        </div>
+
+        <div id="reasonsGrid" class="reasons-grid">
+          <!-- Rendered dynamically by script.js from config.reasonsISmile -->
+        </div>
+      </section>
+
+
+      <!-- 6. A NOTE FROM YOU -->
+      <section id="section-letter" class="story-section">
+        <div class="section-header">
+          <span class="section-tag">Letter</span>
+          <h2 class="section-title">A Note for You</h2>
+          <p class="section-desc">Just something from my heart.</p>
+        </div>
+
+        <div class="letter-envelope-wrapper">
+          <div class="stationery-letter glass-panel">
+            <div class="letter-stamp">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+            
+            <h3 class="letter-greeting" id="letterGreeting">Hey Ope,</h3>
+            
+            <div class="letter-body" id="letterBody">
+              <!-- Rendered dynamically from config.loveLetter.paragraphs -->
+            </div>
+
+            <div class="letter-closing">
+              <p class="letter-signoff" id="letterSignoff"></p>
+              <p class="letter-signature" id="letterSignature">Always,</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 7. A FAVORITE DATE IDEA -->
+      <section id="section-date" class="story-section">
+        <div class="section-header">
+          <span class="section-tag">Next Up</span>
+          <h2 class="section-title">Our Next Date</h2>
+          <p class="section-desc">Where we are going next.</p>
+        </div>
+
+        <div class="date-ticket-card glass-panel">
+          <div class="ticket-left">
+            <div class="ticket-badge" id="dateBadge">Official First Date</div>
+            <h3 class="ticket-title" id="dateTitle">Dinner & Night Walk</h3>
+            <p class="ticket-details" id="dateDetails">
+              Good food, no rush at all, and just spending uninterrupted time together.
+            </p>
+            
+            <div class="ticket-specs">
+              <div class="spec-item">
+                <span class="spec-label">Location</span>
+                <span class="spec-value" id="dateLocation">A nice quiet restaurant</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">When</span>
+                <span class="spec-value" id="dateTime">Whenever we meet, baby</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-divider">
+            <div class="notch notch-top"></div>
+            <div class="dashed-line"></div>
+            <div class="notch notch-bottom"></div>
+          </div>
+
+          <div class="ticket-right">
+            <div class="ticket-prompt" id="datePrompt">Are you coming with me?</div>
+            <button id="btnConfirmDate" class="btn btn-primary btn-ticket" type="button">
+              <span id="dateButtonText">Yes, I am</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+            <div id="dateConfirmation" class="date-confirmed-msg hidden">
+              <span>It's a date then.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- FINAL OUTRO -->
+      <footer class="story-footer text-center">
+        <div class="footer-heart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <p class="footer-text">Made for Ope</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
